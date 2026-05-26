@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>情緒語音回饋相機</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">純前端 · MediaPipe 表情辨識</p>
+          <h1>讓手機或瀏覽器攝影機直接幫你讀表情</h1>
+          <p class="subtitle">
+            開啟相機後，系統會即時辨識笑臉、驚訝、沮喪、憤怒等情緒，並用語音回饋你的情緒狀態。
+          </p>
+        </div>
+        <div class="hero-badges">
+          <span>📷 支援手機與桌機</span>
+          <span>🎤 語音回饋</span>
+          <span>⚡ MediaPipe 即時偵測</span>
+        </div>
+      </section>
+
+      <section class="controls-panel">
+        <div class="button-row">
+          <button id="startBtn" class="primary-btn">開啟攝影機</button>
+          <button id="stopBtn" class="secondary-btn" disabled>停止</button>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-card">
+            <p class="label">目前狀態</p>
+            <p id="statusText" class="value">尚未啟動攝影機</p>
+          </div>
+          <div class="status-card">
+            <p class="label">辨識情緒</p>
+            <p id="emotionText" class="value">等待辨識</p>
+          </div>
+          <div class="status-card">
+            <p class="label">語音提示</p>
+            <p id="voiceHint" class="value">未啟用</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="camera-panel">
+        <div class="video-wrapper">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="canvas"></canvas>
+          <div id="overlayTip" class="overlay-tip">請先點擊「開啟攝影機」</div>
+        </div>
+        <div class="tips-box">
+          <h2>使用說明</h2>
+          <ul>
+            <li>在手機上開啟此頁面，點擊「開啟攝影機」後允許相機權限。</li>
+            <li>請讓臉部完整出現在畫面中，光線盡量充足。</li>
+            <li>系統會根據偵測結果提供語音提示，例如：「你今天看起來心情不錯！」</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
